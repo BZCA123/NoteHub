@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoteHub — Your Personal Notes Space</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;1,300&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="auth-page">
+
+  <div class="bg-pattern"></div>
+
+  <div class="auth-container">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <h1 class="brand-name">NoteHub</h1>
+      <p class="brand-tagline">Think. Write. Remember.</p>
+    </div>
+
+    <!-- Tab switcher -->
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+      <button class="tab-btn" id="tab-signup" onclick="switchTab('signup')">Create Account</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="form-panel" id="panel-login">
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="field-group">
+          <label class="field-label">Username</label>
+          <input type="text" id="login-username" class="field-input" placeholder="your_username" autocomplete="username" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="login-password" class="field-input" placeholder="••••••••" autocomplete="current-password" />
+            <button type="button" class="toggle-pw" onclick="togglePassword('login-password', this)">show</button>
+          </div>
+        </div>
+        <div class="msg-box" id="login-msg"></div>
+        <button type="submit" class="btn-primary" id="login-btn">
+          <span class="btn-text">Sign In</span>
+          <span class="btn-loader hidden">⟳</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div class="form-panel hidden" id="panel-signup">
+      <form id="signupForm" onsubmit="handleSignup(event)">
+        <div class="field-group">
+          <label class="field-label">Username <span class="hint">(3–16 chars, letters & numbers)</span></label>
+          <input type="text" id="signup-username" class="field-input" placeholder="cool_username" maxlength="16"
+            oninput="validateUsername(this)" autocomplete="username" />
+          <div class="validation-hint" id="username-hint"></div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Password <span class="hint">(min 8 characters)</span></label>
+          <div class="input-wrap">
+            <input type="password" id="signup-password" class="field-input" placeholder="••••••••"
+              oninput="checkPasswordStrength(this.value)" autocomplete="new-password" />
+            <button type="button" class="toggle-pw" onclick="togglePassword('signup-password', this)">show</button>
+          </div>
+          <div class="strength-bar-wrap">
+            <div class="strength-bar" id="strength-bar"></div>
+          </div>
+          <div class="strength-label" id="strength-label"></div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Confirm Password</label>
+          <input type="password" id="signup-confirm" class="field-input" placeholder="••••••••" autocomplete="new-password" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Human Verification</label>
+          <p class="verify-prompt">Type the word <strong>HUMAN</strong> below:</p>
+          <input type="text" id="signup-human" class="field-input" placeholder="Type HUMAN here" autocomplete="off" />
+        </div>
+        <div class="msg-box" id="signup-msg"></div>
+        <button type="submit" class="btn-primary" id="signup-btn">
+          <span class="btn-text">Create Account</span>
+          <span class="btn-loader hidden">⟳</span>
+        </button>
+      </form>
+    </div>
+
+    <p class="footer-note">Your notes are private and secure.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

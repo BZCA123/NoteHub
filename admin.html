@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoteHub — Admin Panel</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;1,300&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="admin-page">
+
+  <div class="bg-pattern admin-bg"></div>
+
+  <!-- TOP NAV -->
+  <nav class="topnav admin-nav">
+    <div class="topnav-inner">
+      <div class="nav-brand">
+        <span class="brand-icon-sm">✦</span>
+        <span class="nav-brand-name">NoteHub</span>
+        <span class="admin-badge">ADMIN</span>
+      </div>
+      <div class="nav-right">
+        <button class="btn-ghost" onclick="window.location.href='notes.html'">My Notes</button>
+        <button class="btn-ghost danger" onclick="logout()">Sign Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ADMIN MAIN -->
+  <main class="admin-main">
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-number" id="stat-users">—</div>
+        <div class="stat-label">Total Users</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="stat-notes">—</div>
+        <div class="stat-label">Total Notes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="stat-logs">—</div>
+        <div class="stat-label">Log Entries</div>
+      </div>
+    </div>
+
+    <!-- Admin Tabs -->
+    <div class="admin-tab-bar">
+      <button class="admin-tab active" id="atab-users" onclick="switchAdminTab('users')">Users</button>
+      <button class="admin-tab" id="atab-notes" onclick="switchAdminTab('notes')">All Notes</button>
+      <button class="admin-tab" id="atab-logs" onclick="switchAdminTab('logs')">Logs</button>
+    </div>
+
+    <!-- USERS TAB -->
+    <div class="admin-panel-section" id="apanel-users">
+      <div class="panel-header">
+        <h2 class="section-title">All Users</h2>
+        <input type="text" class="search-field" placeholder="Search users…" oninput="filterTable('users-table', this.value)" />
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="users-table">
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Created At</th>
+              <th>Role</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody">
+            <tr><td colspan="4" class="loading-row"><div class="spinner sm"></div> Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- NOTES TAB -->
+    <div class="admin-panel-section hidden" id="apanel-notes">
+      <div class="panel-header">
+        <h2 class="section-title">All Notes</h2>
+        <input type="text" class="search-field" placeholder="Search notes…" oninput="filterTable('notes-table', this.value)" />
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="notes-table">
+          <thead>
+            <tr>
+              <th>Note ID</th>
+              <th>Username</th>
+              <th>Content</th>
+              <th>Timestamp</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="notes-tbody">
+            <tr><td colspan="5" class="loading-row"><div class="spinner sm"></div> Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- LOGS TAB -->
+    <div class="admin-panel-section hidden" id="apanel-logs">
+      <div class="panel-header">
+        <h2 class="section-title">Event Logs</h2>
+        <input type="text" class="search-field" placeholder="Search logs…" oninput="filterTable('logs-table', this.value)" />
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="logs-table">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Event</th>
+              <th>Username</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="logs-tbody">
+            <tr><td colspan="4" class="loading-row"><div class="spinner sm"></div> Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Confirm Modal -->
+  <div class="modal-overlay hidden" id="admin-modal">
+    <div class="modal-card">
+      <h3 class="modal-title" id="modal-title-text">Confirm Action</h3>
+      <p class="modal-body" id="modal-body-text">This cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn-ghost" onclick="closeAdminModal()">Cancel</button>
+        <button class="btn-danger" id="modal-confirm-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

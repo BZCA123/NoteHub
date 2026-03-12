@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoteHub — My Notes</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;1,300&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="notes-page">
+
+  <div class="bg-pattern"></div>
+
+  <!-- TOP NAV -->
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <div class="nav-brand">
+        <span class="brand-icon-sm">✦</span>
+        <span class="nav-brand-name">NoteHub</span>
+      </div>
+      <div class="nav-right">
+        <span class="nav-username" id="nav-username">—</span>
+        <button class="btn-ghost" onclick="goAdmin()" id="admin-btn" style="display:none;">Admin Panel</button>
+        <button class="btn-ghost danger" onclick="logout()">Sign Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="notes-main">
+
+    <!-- Composer -->
+    <section class="composer-section">
+      <div class="composer-card">
+        <h2 class="composer-title">New Note</h2>
+        <textarea id="note-content" class="note-textarea" placeholder="What's on your mind?" rows="5"></textarea>
+        <div class="composer-footer">
+          <span class="char-count" id="char-count">0 / 2000</span>
+          <button class="btn-primary compact" onclick="saveNote()">
+            <span class="btn-text">Save Note</span>
+            <span class="btn-loader hidden">⟳</span>
+          </button>
+        </div>
+        <div class="msg-box" id="note-msg"></div>
+      </div>
+    </section>
+
+    <!-- Notes List -->
+    <section class="notes-section">
+      <div class="notes-header">
+        <h2 class="section-title">My Notes <span class="note-count" id="note-count"></span></h2>
+        <div class="notes-search">
+          <input type="text" id="search-input" class="search-field" placeholder="Search notes…" oninput="filterNotes(this.value)" />
+        </div>
+      </div>
+
+      <div class="notes-loading" id="notes-loading">
+        <div class="spinner"></div>
+        <p>Loading your notes…</p>
+      </div>
+
+      <div class="notes-empty hidden" id="notes-empty">
+        <div class="empty-icon">✦</div>
+        <p>No notes yet. Write your first one above!</p>
+      </div>
+
+      <div class="notes-grid" id="notes-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay hidden" id="delete-modal">
+    <div class="modal-card">
+      <h3 class="modal-title">Delete Note?</h3>
+      <p class="modal-body">This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn-ghost" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn-danger" id="confirm-delete-btn" onclick="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
